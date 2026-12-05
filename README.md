@@ -31,9 +31,9 @@ The browser calls Express routers for products, orders, customers, and reports. 
 
 ## Installation and local execution
 
-**`config.js` and `data/db.json` are excluded from the public repository pending public-release approval.** The app requires both original starter files. Obtain them from the workshop starter package, place `config.js` at the repository root and `db.json` under `data/`, and keep both local.
+This submission candidate includes `config.js` and a sanitized `data/db.json`. Customer and shop display information is fictional. Orders, dates, IDs, ledger balances, inventory, and billing inputs are preserved. Use the bundled demonstration database for local setup.
 
-With Node.js and npm available, run these commands from the project root after restoring the starter files:
+With Node.js and npm available, run these commands from the project root:
 
 ```sh
 npm install --no-package-lock
@@ -42,9 +42,11 @@ npm start
 
 Open `http://localhost:3000`. The app also accepts a `PORT` environment variable. Use a disposable project copy for browser testing because placing orders, recording settlements, and cancelling orders writes to the local database.
 
+Admin export is disabled by default. To enable it for local testing, set `SHOPLEDGER_ADMIN_KEY` in the server process environment to a private value before running `npm start`. Leave export disabled for publicly reachable demos.
+
 ## Automated tests
 
-With the starter configuration in place, run:
+From the project root, run:
 
 ```sh
 node --test
@@ -64,13 +66,13 @@ To run one suite, use `node --test test/invoice.test.js`. The workshop uses `nod
 
 The main browser verification checks passed in a temporary copy. The workshop exercised invoice reconciliation, order history and Khata, and inventory and cancellation. The original database was kept separate from those live checks.
 
-The original starter database retained this SHA-256 checksum:
+The original workshop database retained the SHA-256 checksum below. The bundled demonstration database has a different checksum because identifying fields and free-text notes were replaced.
 
 ```text
 5eb8a81a552ca87e4d0a1a5c78ae0312af93e45cb70f490470a761460c141b09
 ```
 
-To verify a restored starter database in PowerShell, run `Get-FileHash data/db.json -Algorithm SHA256` before starting the app and compare the result with the checksum above.
+The checksum above applies to the original workshop database. Use `Get-FileHash data/db.json -Algorithm SHA256` in that original folder to verify it.
 
 ## Development workflow with OpenAI Codex
 
@@ -87,4 +89,4 @@ The workshop began with a read-only investigation of the order flow. For each ti
 | `test/` | In-memory automated tests for the three workshop tickets |
 | `docs/architecture.svg` | Architecture diagram and order-placement flow |
 | `AGENTS.md` | Contributor guidance and test workflow |
-| `config.js`, `data/db.json` | Required local files from the workshop starter package |
+| `config.js`, `data/db.json` | Environment-backed configuration and bundled demonstration database |
